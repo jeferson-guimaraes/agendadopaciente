@@ -4,7 +4,7 @@
 
 Java 21 · Spring Boot 4.x · Spring Web MVC · Spring Data JPA · Bean Validation ·
 Spring Security (JWT) · PostgreSQL · Flyway · SpringDoc OpenAPI · Lombok ·
-JUnit 5 / Mockito / Testcontainers · Docker Compose
+JUnit 6 / Mockito / Testcontainers · Docker Compose
 
 ## Contexto
 
