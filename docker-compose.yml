@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:?defina DB_NAME no .env}
+      POSTGRES_USER: ${DB_USER:?defina DB_USER no .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+    ports:
+      # 127.0.0.1: acessível só pela própria máquina
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      # A partir do Postgres 18 o volume é montado em /var/lib/postgresql (sem /data)
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Só sobe com: docker compose --profile app up -d --build
+  app:
+    build:
+      context: .
+      # Rede do host só no build: com a VPN (IPsec), a rede padrão do Docker não alcança o DNS
+      network: host
+    profiles: ["app"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Dentro do Compose o banco é acessado pelo nome do serviço
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+
+volumes:
+  postgres-data:

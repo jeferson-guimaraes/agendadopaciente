@@ -40,7 +40,7 @@ A documentação fica em [docs/](docs/README.md): requisitos por módulo, arquit
   Refresh token fica para uma feature futura.
 - SpringDoc OpenAPI (Swagger UI)
 - Lombok
-- Testes: JUnit 5, Mockito, Spring Boot Test, **Testcontainers** (Postgres real nos testes de integração)
+- Testes: JUnit 6, Mockito, Spring Boot Test, **Testcontainers** (Postgres real nos testes de integração)
 - Docker: `docker compose` para o Postgres (e a app), `Dockerfile` multi-stage para a aplicação
 
 ## Arquitetura

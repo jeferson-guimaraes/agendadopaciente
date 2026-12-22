@@ -1,0 +1,6 @@
+# Lista de permissão: ignora tudo e libera só o necessário para o build
+*
+!.mvn
+!mvnw
+!pom.xml
+!src
